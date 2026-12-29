@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Search South Park dialogue across episodes, characters, and moments.">
+  <title>South Park Search — Find the moment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e3029;--green:#24563f;--green2:#397a54;--muted:#78827a;--paper:#f7f6f1;--line:#e3e4dc;--yellow:#f2c94c;--white:#fff;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}.site-shell{max-width:1440px;margin:auto;min-height:100vh;padding:0 8.2%}.topbar{height:80px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand,.footer-brand{text-decoration:none;color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.075em;display:flex;align-items:center;gap:11px}.brand b,.footer-brand b{font-weight:500;color:var(--green2)}.brand-mark{width:27px;height:27px;display:grid;grid-template-columns:1fr 1fr;gap:2px;transform:rotate(-5deg)}.brand-mark span{background:var(--green);border-radius:5px 2px 4px 2px}.brand-mark span:nth-child(2),.brand-mark span:nth-child(3){background:#8eb17d}.top-meta{display:flex;align-items:center;gap:10px;color:#768178;font:10px var(--mono);letter-spacing:.05em}.live-dot{width:7px;height:7px;background:#77a768;border-radius:50%;box-shadow:0 0 0 3px #e5ebdf}.top-divider{height:13px;width:1px;background:#d8dbd2;margin:0 8px}.about-link{border:0;background:none;color:var(--ink);font:600 11px var(--sans);cursor:pointer}.about-link span{color:var(--green2);padding-left:3px}main{max-width:950px;margin:0 auto}.hero{text-align:center;padding:67px 0 52px}.eyebrow,.dialog-eyebrow,.section-kicker{font:10px var(--mono);letter-spacing:.13em;color:#66766b}.eyebrow{display:inline-flex;align-items:center;gap:9px}.eyebrow-rule{width:19px;height:1px;background:#85a47e}h1{font-size:clamp(54px,7vw,84px);letter-spacing:-.075em;line-height:.98;margin:19px 0 18px;font-weight:700;color:#203c30}h1 span{font-family:Georgia,serif;font-weight:400;font-style:italic;color:#43805a;letter-spacing:-.09em}.hero-copy{font-size:15px;line-height:1.7;color:#768078;margin:0 0 30px}.search-panel{max-width:720px;margin:0 auto;text-align:left;background:#fff;border:1px solid #dedfd8;border-radius:9px;box-shadow:0 6px 22px #2847320a,0 1px 2px #18291c0a;overflow:hidden}.search-entry{height:61px;display:flex;align-items:center;padding:0 19px;gap:14px}.search-entry svg{width:19px;height:19px;fill:none;stroke:#55735e;stroke-width:1.6;flex-shrink:0}.search-entry input{width:100%;border:0;outline:0;font:15px var(--sans);color:var(--ink);background:none}.search-entry input::placeholder{color:#a0a7a0}.search-entry kbd{font:10px var(--mono);border:1px solid #e5e7e1;border-radius:4px;color:#9ca49c;padding:3px 6px}.search-controls{height:46px;border-top:1px solid #eff0ec;display:flex;justify-content:space-between;align-items:center;padding:0 12px}.mode-switch{display:flex;gap:3px}.mode-switch button{border:0;background:transparent;padding:7px 10px;color:#8b938c;font:11px var(--sans);border-radius:4px;cursor:pointer}.mode-switch button.active{background:#edf3eb;color:#356448;font-weight:600}.filter-button{border:0;background:none;display:flex;align-items:center;gap:5px;color:#6c786e;font:11px var(--sans);cursor:pointer}.filter-button svg{width:16px;height:16px;stroke:#6b786e;fill:none;stroke-width:1.5}.chev{font-size:15px}.search-hint{height:32px;border-top:1px solid #f2f3ef;padding:0 15px;display:flex;align-items:center;gap:8px;font:9px var(--mono);color:#a0a79f}.search-hint span:first-child{color:#728078;background:#f3f4ef;border-radius:3px;padding:3px 5px}.search-hint i{height:3px;width:3px;border-radius:50%;background:#c8cdc5}.filters-row{padding:12px 18px 16px;border-top:1px solid #eff0ec;display:flex;align-items:end;gap:12px}.filters-row[hidden]{display:none}.filters-row label{font:10px var(--mono);color:#728078;display:flex;flex-direction:column;gap:6px}.filters-row select{border:1px solid var(--line);background:#fff;padding:7px 9px;border-radius:4px;color:var(--ink);font:11px var(--sans)}#clear-filters{border:0;background:none;color:#63866b;font:11px var(--sans);padding:8px;cursor:pointer}.sample-chips{margin:16px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.chips-label{font:9px var(--mono);letter-spacing:.1em;color:#969e96;margin-right:3px}.sample-chips button{background:transparent;border:1px solid #dfe2d9;border-radius:20px;padding:5px 11px;color:#627268;font:10px var(--sans);cursor:pointer;transition:.15s}.sample-chips button:hover{background:#eaf0e8;border-color:#c5d5c2;color:var(--green)}.chips-note{font:9px var(--mono);color:#abb1a8;margin-left:5px}.results-section{padding:5px 0 40px}.results-head{display:flex;align-items:end;justify-content:space-between;padding:0 1px 17px;border-bottom:1px solid var(--line)}.section-kicker{font-size:9px;letter-spacing:.12em}.results-head h2{font-size:19px;letter-spacing:-.035em;font-weight:600;margin:6px 0 0}.results-actions{display:flex;align-items:center;gap:17px}.match-count{font:12px var(--mono);color:#477753}.match-count small{font:10px var(--sans);color:#8a948a}.play-all{border:0;border-radius:5px;background:var(--green);color:white;padding:9px 12px;font:600 10px var(--sans);cursor:pointer;display:flex;align-items:center;gap:8px}.play-all:disabled{opacity:.4;cursor:not-allowed}.play-icon{font-size:8px}.play-count{border-left:1px solid #ffffff40;padding-left:8px;font:9px var(--mono);color:#d5e5d8}.empty-state{position:relative;min-height:296px;margin-top:18px;border:1px solid #e6e7df;border-radius:8px;background:#f1f1e9;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}.empty-state[hidden]{display:none}.empty-graphic{height:100%;position:relative;overflow:hidden}.empty-sun{position:absolute;width:103px;height:103px;border-radius:50%;background:#f0d981;left:27%;top:39px}.mountain{position:absolute;left:-8%;width:120%;clip-path:polygon(0 100%,17% 30%,29% 68%,49% 4%,68% 71%,79% 38%,100% 100%)}.mountain-back{height:176px;bottom:0;background:#a9c19a}.mountain-front{height:133px;bottom:-5px;background:#779577;clip-path:polygon(0 100%,12% 42%,28% 74%,44% 25%,60% 81%,78% 38%,100% 100%)}.empty-trees{position:absolute;bottom:29px;left:23%;color:#3d654d;letter-spacing:15px;font-size:25px;opacity:.78}.empty-content{padding:27px 12% 26px 4%}.empty-icon{font:31px Georgia;color:#75a277}.empty-content h3,.no-results h3{font-size:20px;line-height:1.25;letter-spacing:-.035em;margin:7px 0 10px}.empty-content p,.no-results p{font-size:12px;line-height:1.7;color:#7b857c;margin:0 0 15px;max-width:320px}.import-cta{background:none;border:0;padding:0;color:#447851;font:600 11px var(--sans);cursor:pointer}.import-cta span{padding-left:5px}.no-results{text-align:center;padding:60px 0;color:#728078}.no-results[hidden]{display:none}.no-results-icon{font:38px Georgia;color:#92aa8f}.no-results h3{font-size:17px}.no-results p{margin:0 auto}.result-card{display:grid;grid-template-columns:42px 1fr 42px;gap:13px;padding:17px 14px;border-bottom:1px solid var(--line);align-items:center;background:transparent;transition:background .15s}.result-card:hover{background:#fff9}.result-index{font:10px var(--mono);color:#a0a79f;align-self:start;padding-top:3px}.result-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;color:#829087;font-size:10px}.character-name{font-weight:700;color:#3d6949}.result-separator{color:#c3c8c0}.line-text{margin:8px 0 10px;font-size:14px;line-height:1.55;color:#314338}.line-text mark{background:#f7e8a8;color:inherit;border-radius:2px;padding:0 1px}.result-footer{display:flex;align-items:center;gap:12px}.timecode{font:10px var(--mono);color:#718078}.timecode span{color:#a7afa6}.source-link{font:9px var(--mono);letter-spacing:.04em;text-decoration:none;color:#7d9880}.result-play button,.result-play a{display:flex;align-items:center;justify-content:center;width:31px;height:31px;border:1px solid #e2e6de;border-radius:50%;background:#fff;color:#4e7e57;font-size:10px;text-decoration:none;cursor:pointer}.result-play button:hover,.result-play a:hover{background:#edf3eb}.catalog-note{border:1px solid #e1e4dc;background:#f1f3ed;border-radius:6px;padding:14px 17px;display:flex;gap:11px;align-items:start;margin:4px 0 62px}.note-icon{width:17px;height:17px;border-radius:50%;background:#dce8d8;color:#557d59;text-align:center;line-height:17px;font:11px Georgia;flex-shrink:0}.catalog-note b{font-size:10px;color:#4e6252}.catalog-note p{font-size:10px;line-height:1.55;color:#889188;margin:4px 0 0;max-width:680px}.catalog-note>button{margin-left:auto;white-space:nowrap;background:none;border:0;color:#59805d;font:10px var(--sans);cursor:pointer}footer{height:70px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#9ba39b;font:9px var(--mono)}.footer-brand{font:700 10px var(--sans);color:#526458}.footer-brand b{font-weight:500}dialog{width:min(480px,calc(100vw - 32px));border:1px solid #e0e3db;border-radius:10px;padding:29px 31px 30px;background:#fbfbf7;color:var(--ink);box-shadow:0 18px 70px #15241f30}dialog::backdrop{background:#1a2a2280;backdrop-filter:blur(2px)}.dialog-close-form{position:absolute;right:15px;top:12px}.close-dialog{border:0;background:none;font-size:23px;color:#879188;cursor:pointer}.dialog-eyebrow{font-size:9px}.dialog h2{font-size:27px;letter-spacing:-.05em;line-height:1.15;margin:10px 0}.dialog-copy{font-size:12px;line-height:1.7;color:#748078;margin:0 0 18px}.dropzone{border:1px dashed #b7c7b4;border-radius:7px;background:#f2f6ef;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#497353;cursor:pointer}.dropzone.dragging{background:#e7f0e4;border-color:#618664}.dropzone input{display:none}.upload-icon{font-size:20px}.dropzone b{font-size:11px}.dropzone small{font:9px var(--mono);color:#9aa49a}.schema-preview{margin-top:16px;border-radius:5px;background:#f1f1ec;padding:11px 13px}.schema-preview span{font:9px var(--mono);letter-spacing:.1em;color:#7f8e80}.schema-preview pre{font:9px/1.65 var(--mono);color:#53645a;white-space:pre-wrap;margin:7px 0 0}.import-error,.import-success{font:11px var(--sans);padding:9px 11px;border-radius:4px;margin-top:11px}.import-error{background:#fff0ed;color:#a1483f}.import-success{background:#ecf5e9;color:#487147}.about-points{display:grid;grid-template-columns:1fr;gap:9px;margin:22px 0}.about-points div{display:flex;align-items:center;gap:12px;border-top:1px solid #e6e8e1;padding-top:9px;font-size:11px;color:#53645a}.about-points b{font:10px var(--mono);color:#87a184}.architecture-link{font:11px var(--sans);color:#4c7a54;text-decoration:none}
+@media(max-width:740px){.site-shell{padding:0 5.2%}.topbar{height:66px}.top-meta{font-size:8px}.about-link{font-size:10px}.hero{padding:54px 0 40px}.hero-copy{font-size:13px}.search-entry{height:56px;padding:0 14px;gap:10px}.search-entry input{font-size:13px}.mode-switch button{font-size:10px;padding:7px 8px}.search-controls{padding:0 8px}.sample-chips{max-width:450px}.chips-note{width:100%;text-align:center;margin:0}.results-head{align-items:center}.results-head h2{font-size:16px}.results-actions{gap:9px}.match-count{font-size:11px}.play-all{padding:8px 9px;font-size:9px}.empty-state{grid-template-columns:39% 61%;min-height:270px}.empty-content{padding:22px 11% 22px 0}.empty-content h3{font-size:17px}.empty-content p{font-size:11px}.empty-sun{width:75px;height:75px;left:21%}.mountain-back{height:147px}.mountain-front{height:111px}.empty-trees{left:8%;font-size:19px;letter-spacing:7px}.catalog-note{margin-bottom:42px}footer{gap:9px}.footer-right{display:none}}
+@media(max-width:480px){.site-shell{padding:0 18px}.top-meta{gap:7px}.top-divider{margin:0 2px}.topbar .brand{font-size:11px;gap:7px}.brand-mark{width:23px;height:23px}.hero{padding-top:43px}.eyebrow{font-size:8px}h1{font-size:57px}.desktop-break{display:none}.hero-copy{padding:0 12px}.mode-switch{gap:0}.mode-switch button{padding:7px 6px;font-size:9px}.filter-button{font-size:10px}.filters-row{flex-wrap:wrap}.results-head{align-items:flex-start;gap:10px}.results-head h2{font-size:14px}.results-actions{flex-direction:column-reverse;align-items:flex-end;gap:6px}.empty-state{min-height:244px;grid-template-columns:33% 67%}.empty-content{padding-right:10%}.empty-content h3{font-size:15px}.empty-content p{font-size:10px;line-height:1.55}.empty-trees{left:0;letter-spacing:3px}.result-card{grid-template-columns:25px 1fr 32px;gap:8px;padding:14px 4px}.result-meta{font-size:9px;gap:5px}.line-text{font-size:13px}.result-play button,.result-play a{width:28px;height:28px}.catalog-note{padding:12px}.catalog-note p{font-size:9px}.catalog-note>button{font-size:9px}footer{font-size:8px}.footer-brand{font-size:9px}}
+.player-dock{position:fixed;z-index:5;right:22px;bottom:20px;width:min(340px,calc(100vw - 36px));padding:10px;background:#203c30;border-radius:8px;box-shadow:0 9px 35px #17261d45}.player-dock[hidden]{display:none}.player-dock video{display:block;width:100%;max-height:190px;background:#101612;border-radius:4px}.player-dock span{display:block;padding:7px 2px 0;color:#e8efe5;font:10px var(--mono)}#player-close{position:absolute;right:15px;top:14px;z-index:2;border:0;background:#203c30cc;color:white;font-size:18px;line-height:1;cursor:pointer}
+
+</style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="South Park Search home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>SOUTH PARK <b>SEARCH</b></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span id="catalog-label">CATALOG PREVIEW</span><span class="top-divider"></span><button class="about-link" id="about-open">About the index <span>↗</span></button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-rule"></span>THE UNOFFICIAL DIALOGUE INDEX</div>
+        <h1>Find the <span>moment.</span></h1>
+        <p class="hero-copy">Every line. Every character. Every episode.<br class="desktop-break"> Search the complete South Park archive.</p>
+        <div class="search-panel">
+          <div class="search-entry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            <input id="search-input" type="search" placeholder="Try a quote, a word, or a character…" autocomplete="off" aria-label="Search dialogue">
+            <kbd>↵</kbd>
+          </div>
+          <div class="search-controls">
+            <div class="mode-switch" role="group" aria-label="Search mode"><button data-mode="any" class="active">Any words</button><button data-mode="phrase">Exact phrase</button><button data-mode="character">Character</button></div>
+            <button class="filter-button" id="filters-toggle"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"></path></svg>Filters <span class="chev">⌄</span></button>
+          </div>
+          <div class="filters-row" id="filters-row" hidden>
+            <label>Season <select id="season-filter"><option value="">All seasons</option></select></label>
+            <label>Character <select id="character-filter"><option value="">All characters</option></select></label>
+            <button id="clear-filters">Clear filters</button>
+          </div>
+          <div class="search-hint"><span>⌘ K</span> to focus search <i></i><span id="indexed-hint">No transcript catalog loaded</span></div>
+        </div>
+        <div class="sample-chips"><span class="chips-label">QUICK SEARCH</span><button data-query="Butters">Butters</button><button data-query="Cartman">Cartman</button><button data-query="season 1">Season 1</button><span class="chips-note">Suggestions only · no results are preloaded</span></div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="results-head"><div><div class="section-kicker">SEARCH RESULTS</div><h2 id="results-title">Your next quote is out there.</h2></div><div class="results-actions"><span class="match-count" id="match-count">— <small>matches</small></span><button class="play-all" id="play-all" disabled><span class="play-icon">▶</span> Play all <span class="play-count" id="play-count">0</span></button></div></div>
+        <div id="results-list" class="results-list"></div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-graphic"><span class="empty-sun"></span><span class="mountain mountain-back"></span><span class="mountain mountain-front"></span><span class="empty-trees">♠　♠　♠</span></div>
+          <div class="empty-content"><div class="empty-icon">⌕</div><h3>The index is ready.<br>It’s waiting on its first verified line.</h3><p>Search runs across every transcript you load. This preview has no sourced dialogue yet, so it won’t invent matches or timestamps.</p><button id="import-open" class="import-cta">Load a verified transcript <span>↗</span></button></div>
+        </div>
+        <div class="no-results" id="no-results" hidden><div class="no-results-icon">⌕</div><h3>No matches this time.</h3><p>Try another word or clear a filter.</p></div>
+      </section>
+      <section class="catalog-note"><span class="note-icon">i</span><div><b>A note on the archive</b><p>South Park Search is an independent fan project. Transcripts and timestamps are included only when sourced and verified. Clips open from their authorized source; this site does not host video.</p></div><button id="load-data-link">Load data <span>↗</span></button></section>
+    </main>
+    <footer><a class="footer-brand" href="#top">SOUTH PARK <b>SEARCH</b></a><span>Built for the quote you can almost remember.</span><span class="footer-right">FAN-MADE · NOT AFFILIATED WITH COMEDY CENTRAL</span></footer>
+  </div>
+
+  <dialog id="import-dialog"><form method="dialog" class="dialog-close-form"><button class="close-dialog" aria-label="Close">×</button></form><div class="dialog-eyebrow">ADD VERIFIED DATA</div><h2>Bring the index to life.</h2><p class="dialog-copy">Load a JSON file of sourced, time-coded transcript lines. Data stays in this browser for this preview. Each line needs a source reference; clip playback requires an authorized source URL.</p><label class="dropzone" id="dropzone"><input type="file" id="file-input" accept=".json,application/json"><span class="upload-icon">↑</span><b>Choose a JSON file</b><small>or drop one here</small></label><div class="schema-preview"><span>EXPECTED SHAPE</span><pre>[ { "episodeId": "s01e01", "season": 1, "episode": 1,
+  "title": "Episode title", "character": "Character",
+  "text": "Verified line", "start": 12.3, "end": 14.8,
+  "source": "https://…", "clipUrl": "https://…" } ]</pre></div><div id="import-error" class="import-error" hidden></div><div id="import-success" class="import-success" hidden></div></dialog>
+  <dialog id="about-dialog"><form method="dialog" class="dialog-close-form"><button class="close-dialog" aria-label="Close">×</button></form><div class="dialog-eyebrow">ABOUT THIS PROJECT</div><h2>Search the show.<br>Respect the source.</h2><p class="dialog-copy">This is a working frontend prototype for a searchable dialogue archive. A full catalog needs a licensed or otherwise authorized transcript dataset and verified timing metadata. The interface is built to accept that data without bundling copyrighted scripts or video.</p><div class="about-points"><div><b>01</b><span>Load verified lines</span></div><div><b>02</b><span>Search every occurrence</span></div><div><b>03</b><span>Play from authorized sources</span></div></div><a class="architecture-link" href="docs/ARCHITECTURE.md" target="_blank">Read the architecture notes ↗</a></dialog>
+  <div class="player-dock" id="player-dock" hidden><button id="player-close" aria-label="Close player">×</button><video id="clip-video" controls playsinline preload="none"></video><span id="player-label">Authorized clip</span></div>
+<script type="module">
+function validateLines(value) {
+  if (!Array.isArray(value)) throw new Error('The JSON file must contain an array of transcript lines.');
+  const required = ['episodeId', 'season', 'episode', 'title', 'character', 'text', 'start', 'end', 'source'];
+  value.forEach((row, i) => {
+    if (!row || typeof row !== 'object') throw new Error(`Line ${i + 1} must be an object.`);
+    for (const key of required) if (row[key] === undefined || row[key] === null || row[key] === '') throw new Error(`Line ${i + 1} is missing “${key}”.`);
+    if (!Number.isInteger(Number(row.season)) || Number(row.season) < 1 || !Number.isInteger(Number(row.episode)) || Number(row.episode) < 1) throw new Error(`Line ${i + 1} needs a valid season and episode number.`);
+    if (!Number.isFinite(Number(row.start)) || !Number.isFinite(Number(row.end)) || Number(row.start) < 0 || Number(row.end) <= Number(row.start)) throw new Error(`Line ${i + 1} needs valid start and end timestamps.`);
+    if (typeof row.text !== 'string' || typeof row.character !== 'string') throw new Error(`Line ${i + 1} needs text and character strings.`);
+    try { const url = new URL(row.source); if (!['https:', 'http:'].includes(url.protocol)) throw new Error(); } catch { throw new Error(`Line ${i + 1} needs a valid source URL.`); }
+    if (row.clipUrl) { try { const url = new URL(row.clipUrl); if (!['https:', 'http:'].includes(url.protocol)) throw new Error(); } catch { throw new Error(`Line ${i + 1} has an invalid clip URL.`); } }
+  });
+  return value.map(row => ({ ...row, season: Number(row.season), episode: Number(row.episode), start: Number(row.start), end: Number(row.end) }));
+}
+function searchLines(lines, query, mode = 'any', filters = {}) {
+  const q = query.trim().toLocaleLowerCase();
+  if (!q) return [];
+  const terms = q.split(/\s+/).filter(Boolean);
+  return lines.filter(line => {
+    if (filters.season && Number(line.season) !== Number(filters.season)) return false;
+    if (filters.character && line.character.toLocaleLowerCase() !== filters.character.toLocaleLowerCase()) return false;
+    const text = line.text.toLocaleLowerCase();
+    const character = line.character.toLocaleLowerCase();
+    if (mode === 'character') return character.includes(q);
+    if (mode === 'phrase') return text.includes(q);
+    return terms.some(term => text.includes(term) || character.includes(term));
+  }).sort((a, b) => a.season - b.season || a.episode - b.episode || a.start - b.start);
+}
+const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+const $ = selector => document.querySelector(selector);
+const input = $('#search-input'), results = $('#results-list'), empty = $('#empty-state'), noResults = $('#no-results');
+const importDialog = $('#import-dialog'), aboutDialog = $('#about-dialog'), fileInput = $('#file-input');
+let lines = [], mode = 'any', activeResults = [], playIndex = -1, playAllActive = false;
+try { lines = validateLines(JSON.parse(localStorage.getItem('southParkSearchLines') || '[]')); } catch { lines = []; }
+function updateFilters() {
+  const seasons = [...new Set(lines.map(line => line.season))].sort((a,b)=>a-b);
+  const characters = [...new Set(lines.map(line => line.character))].sort((a,b)=>a.localeCompare(b));
+  $('#season-filter').innerHTML = '<option value="">All seasons</option>' + seasons.map(x => `<option value="${x}">Season ${x}</option>`).join('');
+  $('#character-filter').innerHTML = '<option value="">All characters</option>' + characters.map(x => `<option>${escapeHtml(x)}</option>`).join('');
+  $('#indexed-hint').textContent = lines.length ? `${lines.length.toLocaleString()} verified lines indexed` : 'No transcript catalog loaded';
+  $('#catalog-label').textContent = lines.length ? `${new Set(lines.map(x=>x.episodeId)).size} EPISODES INDEXED` : 'CATALOG PREVIEW';
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function highlight(text, query, exact) {
+  const terms = exact ? [query.trim()] : query.trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length);
+  if (!terms.length) return escapeHtml(text);
+  const escaped = terms.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  try { return escapeHtml(text).replace(new RegExp(`(${escaped.join('|')})`, 'ig'), '<mark>$1</mark>'); } catch { return escapeHtml(text); }
+}
+function runSearch() {
+  const query = input.value;
+  activeResults = searchLines(lines, query, mode, { season: $('#season-filter').value, character: $('#character-filter').value });
+  $('#match-count').innerHTML = `${activeResults.length.toLocaleString()} <small>match${activeResults.length===1?'':'es'}</small>`;
+  $('#results-title').textContent = query ? `Results for “${query}”` : 'Your next quote is out there.';
+  $('#play-count').textContent = activeResults.length.toLocaleString();
+  $('#play-all').disabled = activeResults.length === 0 || !activeResults.every(x => x.clipUrl);
+  empty.hidden = Boolean(query) || lines.length > 0;
+  noResults.hidden = !query || activeResults.length > 0;
+  results.innerHTML = activeResults.map((line, i) => `<article class="result-card"><div class="result-index">${String(i+1).padStart(2,'0')}</div><div class="result-main"><div class="result-meta"><span class="character-name">${escapeHtml(line.character)}</span><span class="result-separator">·</span><span>Season ${line.season}, Episode ${String(line.episode).padStart(2,'0')}</span><span class="result-separator">·</span><span>${escapeHtml(line.title)}</span></div><p class="line-text">${highlight(line.text, query, mode==='phrase')}</p><div class="result-footer"><span class="timecode">${formatTime(line.start)} <span>→</span> ${formatTime(line.end)}</span><a href="${escapeHtml(line.source)}" target="_blank" rel="noopener noreferrer" class="source-link">SOURCE ↗</a></div></div><div class="result-play">${line.clipUrl ? `<button data-play="${i}" aria-label="Play clip">▶</button>` : `<a href="${escapeHtml(line.source)}" target="_blank" rel="noopener noreferrer" aria-label="Open source">↗</a>`}</div></article>`).join('');
+}
+function playAt(i, fromQueue = false) { const line = activeResults[i]; if (!fromQueue) playAllActive = false; if (!line?.clipUrl) return; playIndex = i; const video = $('#clip-video'); $('#player-dock').hidden = false; $('#player-label').textContent = `${line.character} · S${line.season} E${line.episode}`; video.src = line.clipUrl; video.currentTime = 0; video.play().catch(()=>window.open(line.clipUrl, '_blank', 'noopener')); }
+$('#play-all').addEventListener('click', () => { if (activeResults.length && activeResults.every(x=>x.clipUrl)) { playAllActive = true; playAt(0, true); } });
+$('#clip-video').addEventListener('ended', () => { if (!playAllActive) return; const next = playIndex + 1; if (next < activeResults.length) playAt(next, true); else playAllActive = false; });
+results.addEventListener('click', e => { const button = e.target.closest('[data-play]'); if(button) playAt(Number(button.dataset.play)); });
+input.addEventListener('input', runSearch); input.addEventListener('keydown', e => { if(e.key==='Enter') runSearch(); });
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => { mode=button.dataset.mode; document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active', b===button)); runSearch(); }));
+$('#filters-toggle').addEventListener('click',()=>$('#filters-row').hidden=!$('#filters-row').hidden);
+$('#season-filter').addEventListener('change',runSearch); $('#character-filter').addEventListener('change',runSearch);
+$('#clear-filters').addEventListener('click',()=>{$('#season-filter').value='';$('#character-filter').value='';runSearch();});
+document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.query;runSearch();input.focus();}));
+function openDialog(dialog){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+$('#import-open').addEventListener('click',()=>openDialog(importDialog)); $('#load-data-link').addEventListener('click',()=>openDialog(importDialog)); $('#about-open').addEventListener('click',()=>openDialog(aboutDialog));
+$('#file-input').addEventListener('change', async () => { const file=fileInput.files[0]; if(!file)return; const err=$('#import-error'), ok=$('#import-success'); err.hidden=true;ok.hidden=true; try { const next=validateLines(JSON.parse(await file.text())); localStorage.setItem('southParkSearchLines',JSON.stringify(next)); lines=next; updateFilters(); runSearch(); ok.textContent=`Loaded ${next.length.toLocaleString()} verified lines.`;ok.hidden=false; } catch(e){err.textContent=e.message;err.hidden=false;} });
+const dropzone=$('#dropzone'); ['dragenter','dragover'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.add('dragging');})); ['dragleave','drop'].forEach(type=>dropzone.addEventListener(type,e=>{e.preventDefault();dropzone.classList.remove('dragging');})); dropzone.addEventListener('drop',e=>{const file=e.dataTransfer.files[0];if(file){const transfer=new DataTransfer();transfer.items.add(file);fileInput.files=transfer.files;fileInput.dispatchEvent(new Event('change'));}});
+$('#player-close').addEventListener('click',()=>{playAllActive=false;$('#clip-video').pause();$('#clip-video').removeAttribute('src');$('#clip-video').load();$('#player-dock').hidden=true;});
+document.addEventListener('keydown', e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();}if(e.key==='Escape'){importDialog.close?.();aboutDialog.close?.();}});
+updateFilters();runSearch();
+
+</script>
+</body>
+</html>
