@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { searchLines, validateLines, formatTime } from './search.js';
+import { searchLines, validateCatalog, validateLines, formatTime } from './search.js';
 const source = 'https://example.org/source';
 const rows = [
  {episodeId:'s01e02',season:1,episode:2,title:'Episode Two',character:'Kyle',text:'I learned something today.',start:20,end:22,source},
@@ -12,4 +12,18 @@ test('exact phrase searches contiguous words only',()=>{assert.equal(searchLines
 test('character search is partial and case insensitive',()=>{assert.equal(searchLines(rows,'car','character').length,1);assert.equal(searchLines(rows,'KYLE','character').length,2);});
 test('filters by season and character',()=>{assert.equal(searchLines(rows,'learned','any',{season:1,character:'Kyle'}).length,1);});
 test('validates timestamps and source URLs',()=>{assert.equal(validateLines(rows).length,3);assert.throws(()=>validateLines([{...rows[0],end:1}]),/timestamps/);assert.throws(()=>validateLines([{...rows[0],source:'javascript:alert(1)'}]),/source URL/);});
+test('accepts lines without timestamps and sorts untimed lines after timed lines in the same episode',()=>{
+ const untimed={...rows[1]}; delete untimed.start; delete untimed.end;
+ const mixed=[{...rows[1],episode:1,start:20,end:22},untimed,{...rows[1],episode:1,start:5,end:8}];
+ assert.equal(validateLines([untimed]).length,1);
+ assert.deepEqual(searchLines(mixed,'learned','any').map(line=>line.start ?? null),[5,20,null]);
+ assert.throws(()=>validateLines([{...untimed,start:2}]),/both timestamps or neither/);
+});
+test('requires a documented authorized rights record before catalog import',()=>{
+ const catalog={catalogVersion:1,rights:{status:'authorized',authority:'Synthetic test rights holder',permissionReference:'TEST-ONLY',evidenceUrl:'https://example.org/rights',reviewedAt:'2026-01-01'},lines:rows};
+ assert.equal(validateCatalog(catalog).length,3);
+ assert.throws(()=>validateCatalog({...catalog,rights:{...catalog.rights,status:'pending'}}),/rights.status/);
+ assert.throws(()=>validateCatalog({...catalog,rights:{...catalog.rights,evidenceUrl:''}}),/evidenceUrl/);
+ assert.throws(()=>validateCatalog({...catalog,rights:{...catalog.rights,evidenceUrl:'http://example.org/rights'}}),/HTTPS/);
+});
 test('formats timestamps as minutes and seconds',()=>{assert.equal(formatTime(125.9),'2:05');});
